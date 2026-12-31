@@ -1,0 +1,9 @@
+{
+  "provider": "cizhenyu-office",
+  "name": "CIZHENYU Office Cloud",
+  "check": {
+    "url": "http://127.0.0.1:17890/portal/status",
+    "headers": {}
+  },
+  "entryPage": "http://127.0.0.1:17890/portal/"
+}

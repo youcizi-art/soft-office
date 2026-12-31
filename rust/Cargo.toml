@@ -1,0 +1,37 @@
+[package]
+name = "deskoffice"
+version = "1.0.0"
+description = "DeskOffice standalone native Office suite (white-label ONLYOFFICE DesktopEditors C++ engine + office-website cloud sync + local MCP Server)"
+authors = ["CIZHENYU"]
+license = "AGPL-3.0"
+edition = "2021"
+default-run = "deskoffice"
+
+[lib]
+name = "deskoffice_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "deskoffice"
+path = "src/bin/deskoffice.rs"
+
+[[bin]]
+name = "deskoffice-daemon"
+path = "src/bin/deskoffice_daemon.rs"
+
+[[bin]]
+name = "deskoffice-mcp"
+path = "src/bin/deskoffice_mcp.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+axum = { version = "0.8", features = ["json"] }
+tower-http = { version = "0.6", features = ["cors"] }
+keyring = { version = "3", features = ["windows-native"] }
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+directories = "6"
+chrono = { version = "0.4", features = ["serde"] }

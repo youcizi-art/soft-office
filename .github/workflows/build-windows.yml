@@ -1,0 +1,32 @@
+name: Build DeskOffice Windows Standalone
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust -> target"
+
+      - name: Build standalone DeskOffice Windows bundle
+        shell: pwsh
+        run: .\scripts\build-deskoffice.ps1 -CreateZip
+
+      - name: Upload Windows portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeskOffice-win64
+          path: release/DeskOffice-win64.zip

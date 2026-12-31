@@ -1,0 +1,19 @@
+# Logs
+logs
+*.log
+
+# Rust build artifacts
+rust/target/
+*.pdb
+
+# Release bundles & download cache
+release/
+.cache/
+*.local
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

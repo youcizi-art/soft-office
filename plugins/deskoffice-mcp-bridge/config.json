@@ -1,0 +1,19 @@
+{
+  "name": "DeskOffice MCP Bridge",
+  "guid": "asc.{A9E4D2C1-7B3F-4E8A-9C12-5D6E7F8A9B0C}",
+  "version": "1.0.0",
+  "variations": [
+    {
+      "description": "Headless background bridge connecting native ONLYOFFICE DesktopEditors to DeskOffice local MCP Server for real-time AI Agent document editing.",
+      "url": "index.html",
+      "icons": [],
+      "isViewer": true,
+      "EditorsSupport": ["word", "cell", "slide", "pdf"],
+      "isVisual": false,
+      "isSystem": true,
+      "initDataType": "none",
+      "initData": "",
+      "buttons": []
+    }
+  ]
+}
